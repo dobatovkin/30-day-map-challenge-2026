@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>30 Day Map Challenge 2026</title>
+  <meta name="description" content="Maps for the #30DayMapChallenge 2026, built with Mapbox GL JS." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #070b10; --card: #0d141b; --line: rgba(255,255,255,.09); --text: #e8eef2; --muted: #93a3ae; --accent: #6fd3c1; color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 'Inter', system-ui, sans-serif; }
+    main { max-width: 960px; margin: 0 auto; padding: 56px 16px 64px; }
+    h1 { font: 400 clamp(40px, 7vw, 64px)/1 'Instrument Serif', Georgia, serif; margin: 0 0 12px; }
+    .lede { color: var(--muted); margin: 0 0 40px; max-width: 560px; }
+    .grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+    .card { display: block; height: 100%; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+    .card:hover, .card:focus-visible { border-color: var(--accent); transform: translateY(-2px); outline: none; }
+    .day { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+    .card h2 { font: 400 28px/1.1 'Instrument Serif', Georgia, serif; margin: 6px 0 8px; }
+    .card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+    .hexes { height: 70px; margin: -4px 0 10px; display: block; }
+    footer { margin-top: 48px; color: #5e6d78; font-size: 13px; }
+    a { color: var(--accent); }
+    @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>30 Day Map Challenge 2026</h1>
+    <p class="lede">Maps for the <a href="https://30daymapchallenge.com" target="_blank" rel="noopener">#30DayMapChallenge</a>, built with Mapbox GL JS.</p>
+    <ul class="grid">
+      <li>
+        <a class="card" href="day20-hexagons/">
+          <svg class="hexes" viewBox="0 0 160 70" aria-hidden="true">
+            <g stroke="#070b10" stroke-width="1.5">
+              <path fill="#123d4f" d="M20 5l17 10v20L20 45 3 35V15z"/><path fill="#1a6371" d="M54 5l17 10v20L54 45 37 35V15z"/>
+              <path fill="#6fd3c1" d="M88 5l17 10v20L88 45 71 35V15z"/><path fill="#d6fcf2" d="M122 5l17 10v20l-17 10-17-10V15z"/>
+              <path fill="#2a9893" d="M37 35l17 10v20L37 75 20 65V45z"/><path fill="#d6fcf2" d="M71 35l17 10v20L71 75 54 65V45z"/>
+              <path fill="#6fd3c1" d="M105 35l17 10v20l-17 10-17-10V45z"/>
+            </g>
+            <circle cx="88" cy="25" r="6" fill="#ff4f8b" stroke="#070b10" stroke-width="1.5"/><circle cx="54" cy="25" r="4" fill="#ffc04d" stroke="#070b10" stroke-width="1.5"/>
+          </svg>
+          <span class="day">Day 20 · Hexagons</span>
+          <h2>What AI Drinks</h2>
+          <p>30 of 77 US AI campuses sit in basins under high or extremely high water stress.</p>
+        </a>
+      </li>
+    </ul>
+    <footer>More days coming.</footer>
+  </main>
+</body>
+</html>

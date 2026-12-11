@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>What AI Drinks · Day 20</title>
+  <meta name="description" content="#30DayMapChallenge Day 20 · Hexagons. 30 of 77 large US AI campuses sit in river basins under high or extremely high water stress. Interactive Mapbox GL JS map." />
+  <meta property="og:title" content="What AI Drinks · #30DayMapChallenge Day 20" />
+  <meta property="og:description" content="Where US AI campuses sit relative to river-basin water stress and falling groundwater." />
+  <meta name="theme-color" content="#070b10" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.css" rel="stylesheet" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+  <div id="map" role="region" aria-label="Map of AI campuses over river-basin water stress hexagons"></div>
+  <div id="tip" class="tip" hidden></div>
+
+  <aside id="panel" class="panel" aria-label="About this map">
+    <button id="sheet-toggle" class="sheet-handle" aria-expanded="true" aria-controls="panel-body">
+      <span class="grip" aria-hidden="true"></span><span class="sr-only">Toggle panel</span>
+    </button>
+
+    <div id="panel-body" class="panel-body">
+      <header>
+        <p class="kicker"><a href="../">#30DayMapChallenge</a> · Day 20 · Hexagons</p>
+        <h1>What AI Drinks</h1>
+        <p class="lede">
+          Where does AI get its water? Each hexagon takes the water stress of the river basin
+          covering most of it. Stress is the share of the available water that local users already withdraw each year.
+          Dots are the <strong data-stat="total">77</strong> big AI campuses in the US.
+        </p>
+      </header>
+
+      <section class="stats" aria-label="Key numbers">
+        <div class="stat">
+          <div class="stat-value"><span data-stat="stressed">30</span><small>/<span data-stat="total">77</span></small></div>
+          <div class="stat-label">campuses in basins under <em>high</em> or <em>extremely high</em> water stress</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value"><span data-stat="gw">16.9</span><small> GW</small></div>
+          <div class="stat-label">at full build there, <span data-stat="gwshare">39%</span> of all AI power being built</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value"><span data-stat="dropping">3</span></div>
+          <div class="stat-label">campuses over groundwater falling 4–8&nbsp;cm a year</div>
+        </div>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Color hexagons by</h2>
+          <div class="seg" role="radiogroup" aria-label="Hexagon color">
+            <button role="radio" aria-checked="true" data-mode="bws">Water stress</button>
+            <button role="radio" aria-checked="false" data-mode="gtd">Groundwater</button>
+          </div>
+        </div>
+        <p id="mode-note" class="note"></p>
+        <ul id="legend" class="legend" aria-label="Legend (click to show or hide a class)"></ul>
+      </section>
+
+      <section class="block">
+        <h2>AI campuses</h2>
+        <ul class="legend legend-static">
+          <li><span class="dot" style="--c: var(--operating)"></span>Operating</li>
+          <li><span class="dot" style="--c: var(--expanding)"></span>Operating &amp; expanding</li>
+          <li><span class="dot" style="--c: var(--building)"></span>Under construction</li>
+          <li><span class="ring" aria-hidden="true"></span>Over fast-dropping groundwater</li>
+        </ul>
+        <div class="sizes" aria-label="Circle size shows planned peak power">
+          <svg viewBox="0 0 150 44" width="150" height="44" aria-hidden="true">
+            <circle cx="14" cy="36" r="4.4" /><circle cx="48" cy="32" r="8.1" /><circle cx="98" cy="26" r="14" />
+            <text x="14" y="10">0.5</text><text x="48" y="10">1</text><text x="98" y="10">3 GW</text>
+          </svg>
+          <span class="note">Size: planned peak power</span>
+        </div>
+        <label class="check"><input type="checkbox" id="toggle-dc" /> Show <span data-stat="others">1,474</span> other data centers</label>
+      </section>
+
+      <section class="block">
+        <div class="block-head">
+          <h2>Campuses</h2>
+          <div class="seg seg-sm" role="radiogroup" aria-label="Campus list filter">
+            <button role="radio" aria-checked="true" data-list="stressed">Stressed basins</button>
+            <button role="radio" aria-checked="false" data-list="all">All</button>
+          </div>
+        </div>
+        <ol id="campus-list" class="campus-list"></ol>
+      </section>
+
+      <footer>
+        <p>
+          A basin isn’t an intake pipe. Whether these campuses actually draw on it depends on whether they cool with water or with air.
+        </p>
+        <p class="credits">
+          Data: <a href="https://www.wri.org/aqueduct" target="_blank" rel="noopener">WRI Aqueduct 4.0</a> (baseline water stress,
+          groundwater table decline; CC&nbsp;BY&nbsp;4.0) ·
+          <a href="https://epoch.ai/data/data-centers" target="_blank" rel="noopener">Epoch AI Frontier Data Centers</a> (CC&nbsp;BY&nbsp;4.0) ·
+          IM3 Data Center Atlas. Hexagons are 70&nbsp;km (35&nbsp;km zoomed in), equal-area, and take the class of the basin covering most of each.
+          Idea and processed data from
+          <a href="https://github.com/gautamik01/30-day-map-challenge-2026" target="_blank" rel="noopener">gautamik01’s Day&nbsp;20</a>.
+        </p>
+      </footer>
+    </div>
+  </aside>
+
+  <noscript><p class="noscript">This interactive map needs JavaScript.</p></noscript>
+
+  <script src="https://api.mapbox.com/mapbox-gl-js/v3.36.0/mapbox-gl.js"></script>
+  <script src="../config.js"></script>
+  <script src="main.js" type="module"></script>
+</body>
+</html>
